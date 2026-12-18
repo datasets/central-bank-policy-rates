@@ -180,7 +180,7 @@
     {
       "name": "big-four",
       "title": "The Fed, the ECB and the Bank of England turned from cuts to rises in 2026, and Japan kept raising",
-      "description": "Policy rate at the end of each month, January 2000 to November 2026, per cent. US: midpoint of the Federal Reserve's target range.",
+      "description": "Policy rate at the end of each month, January 2000 to November 2026, per cent (the Fed's December 2026 rise is in the daily file). US: midpoint of the Federal Reserve's target range.",
       "resources": [
         "monthly"
       ],

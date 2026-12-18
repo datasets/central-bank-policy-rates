@@ -55,7 +55,7 @@ def main():
         col = {c.split(":")[0]: i for i, c in enumerate(h)}
         for row in r:
             value = row[col["OBS_VALUE"]].strip()
-            if not value or row[col["OBS_STATUS"]].startswith("M"):
+            if not value or value.lower() == "nan" or row[col["OBS_STATUS"]].startswith("M"):
                 continue
             freq = row[col["FREQ"]][:1]
             area, label = code_label(row[col["REF_AREA"]])

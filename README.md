@@ -1,15 +1,15 @@
-Central banks are raising interest rates again. Of the 38 central banks in this dataset that are still reporting, 20 raised their rate over the past year and 10 cut it. The US Federal Reserve, the European Central Bank and the Bank of England all moved back up in 2026 after cutting through 2024 and 2025, and Japan's rate reached 1.25%, its highest since 1995. This dataset gives the policy rate of 48 central banks and the ECB, every day and every month, from as early as 1945, compiled by the Bank for International Settlements.
+Central banks are raising interest rates again. Of the 38 central banks in this dataset that are still reporting, 20 raised their rate over the year to their latest figure (mostly mid-December 2026) and 10 cut it. The US Federal Reserve, the European Central Bank and the Bank of England all moved back up in 2026 after cutting through 2024 and 2025, and Japan's rate reached 1.25%, its highest since 1995. This dataset gives the policy rate of 48 central banks and the ECB, every day and every month, from as early as 1945, compiled by the Bank for International Settlements.
 
 ## What stands out
 
-- **2026 turned from cuts to rises.** The Fed raised its rate twice, in September and December, to a 4.00-4.25% range; the ECB raised in June and September, to 2.5%; the Bank of England raised in November, to 4%.
+- **2026 turned from cuts to rises.** The Fed raised its rate twice, in September and December, to a 4.00-4.25% range; the ECB raised in June and September, to 2.5%; the Bank of England raised in November, back to 4%, where it was a year earlier.
 - **Japan's rate is the highest in 30 years.** The Bank of Japan has raised from below zero in early 2024 to 1.25% in September 2026, a level last seen in 1995.
 - **Rates are far apart.** Türkiye's is 36% and Russia's 14%; Switzerland's is zero.
-- **The peaks were in 1980 and 1992.** The Fed's rate reached 22% in December 1980 and the Bank of England's 17% in 1979-80; Sweden's hit 40% in September 1992, defending the krona.
+- **The peaks were around 1980, and in 1992.** The Fed's rate was 22% at the end of 1980 and the Bank of England's 17% in 1979-80. Defending the krona in September 1992, Sweden's central bank set its rate at 500% for two days.
 
 ## Data
 
-- `data/monthly.csv`: the rate at the end of each month, one row per country and month (about 25,000 rows).
+- `data/monthly.csv`: BIS's monthly series, the rate at the end of each month, one row per country and month (about 25,000 rows).
 - `data/daily.csv`: the rate on every calendar day, one row per country and day (about 640,000 rows, 17 MB).
 - `data/latest.csv`: for the 38 central banks still reporting, the latest rate, the rate a year earlier and the date of the last change.
 
