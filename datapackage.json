@@ -1,7 +1,7 @@
 {
   "name": "central-bank-policy-rates",
   "title": "Central Bank Policy Rates: 48 Countries and the Euro Area, Daily and Monthly since 1945",
-  "description": "The interest rate each of 48 central banks and the European Central Bank sets, every working day and month since as early as 1945. 2026 brought a turn to higher rates: of 38 central banks still reporting, 20 raised rates over the past year and 10 cut. Japan's rate, 1.25%, is the highest since 1995. From the Bank for International Settlements, updated weekly.",
+  "description": "The interest rate each of 48 central banks and the European Central Bank sets, every day and month since as early as 1945. 2026 brought a turn to higher rates: of 38 central banks still reporting, 20 raised rates over the past year and 10 cut. Japan's rate, 1.25%, is the highest since 1995. From the Bank for International Settlements, updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -99,7 +99,7 @@
     {
       "name": "daily",
       "path": "data/daily.csv",
-      "title": "Policy rate on each working day, one row per country and day",
+      "title": "Policy rate on each day, one row per country and day",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -111,7 +111,7 @@
           {
             "name": "date",
             "type": "date",
-            "description": "Day (YYYY-MM-DD), Monday to Friday."
+            "description": "Day (YYYY-MM-DD). Some series include weekends, others only working days."
           },
           {
             "name": "country_code",
