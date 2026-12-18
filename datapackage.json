@@ -1,0 +1,270 @@
+{
+  "name": "central-bank-policy-rates",
+  "title": "Central Bank Policy Rates: 48 Countries and the Euro Area, Daily and Monthly since 1945",
+  "description": "The interest rate each of 48 central banks and the European Central Bank sets, every day and month since as early as 1945. 2026 brought a turn to higher rates: of 38 central banks still reporting, 20 raised rates over the past year and 10 cut. Japan's rate, 1.25%, is the highest since 1995. From the Bank for International Settlements, updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "central bank interest rates",
+    "policy rates",
+    "Federal Reserve",
+    "ECB",
+    "Bank of England",
+    "Bank of Japan",
+    "interest rates by country",
+    "monetary policy",
+    "rate hikes",
+    "rate cuts",
+    "BIS",
+    "fed funds"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher to match the BIS terms, which govern the data: \"The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics\"; a translation must say it is not an official BIS translation; use must not imply endorsement by or affiliation with the BIS; and including the statistics in a commercial product must not add any charge to its users. Credit: Bank for International Settlements, Central bank policy rates.",
+      "path": "https://data.bis.org/help/legal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank for International Settlements, Central bank policy rates (dataflow WS_CBPOL), bulk download",
+      "path": "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip",
+      "version": "daily data to 2026-12-15; zip sha256 8bbdad3105722c0b1aaa582592f66a55e5ea72c5a507e99a622ea188e1ed922e"
+    },
+    {
+      "title": "BIS Data Portal: central bank policy rates (topic page, with each series' definition and breaks)",
+      "path": "https://data.bis.org/topics/CBPOL"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": [
+            "country_code",
+            "date"
+          ],
+          "dateField": "date",
+          "minRows": 600000
+        },
+        "monthly": {
+          "key": [
+            "country_code",
+            "date"
+          ],
+          "minRows": 24000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Policy rate at the end of each month, one row per country and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code",
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM); the rate in force at the end of the month."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166 alpha-2 code as BIS uses it (XM = euro area)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or currency area."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Central bank policy rate, per cent per year. Where a central bank sets a target range (the US Federal Reserve), BIS gives the midpoint."
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Policy rate on each day, one row per country and day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code",
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day (YYYY-MM-DD). BIS fills every calendar day, weekends included."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166 alpha-2 code as BIS uses it (XM = euro area)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or currency area."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Central bank policy rate, per cent per year. Where a central bank sets a target range (the US Federal Reserve), BIS gives the midpoint."
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest",
+      "path": "data/latest.csv",
+      "title": "Each country's latest policy rate, a year earlier, and its last change",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166 alpha-2 code as BIS uses it (XM = euro area)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or currency area."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the latest observation."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Policy rate on that date, per cent per year."
+          },
+          {
+            "name": "rate_year_earlier",
+            "type": "number",
+            "description": "Policy rate 365 days before that date, per cent per year."
+          },
+          {
+            "name": "last_change",
+            "type": "date",
+            "description": "First day the latest rate applied: the date of the last change."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "big-four",
+      "title": "The Fed, the ECB and the Bank of England turned from cuts to rises in 2026, and Japan kept raising",
+      "description": "Policy rate at the end of each month, January 2000 to November 2026, per cent. US: midpoint of the Federal Reserve's target range.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "country_code",
+              "oneOf": [
+                "US",
+                "XM",
+                "GB",
+                "JP"
+              ]
+            }
+          },
+          {
+            "filter": "datum.date >= '2000-01'"
+          },
+          {
+            "calculate": "toNumber(datum.rate)",
+            "as": "r"
+          },
+          {
+            "calculate": "toDate(datum.date + '-01')",
+            "as": "month"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "interpolate": "step-after"
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "r",
+            "type": "quantitative",
+            "axis": {
+              "title": "Policy rate (% a year)"
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "United States",
+              "United Kingdom",
+              "Euro area",
+              "Japan"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "date",
+              "type": "nominal",
+              "title": "Month"
+            },
+            {
+              "field": "r",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Rate (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
