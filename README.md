@@ -1,4 +1,4 @@
-Central banks are raising interest rates again. Of the 38 central banks in this dataset that are still reporting, 20 raised their rate over the year to their latest figure (mostly mid-December 2026) and 10 cut it. The US Federal Reserve, the European Central Bank and the Bank of England all moved back up in 2026 after cutting through 2024 and 2025, and Japan's rate reached 1.25%, its highest since 1995. This dataset gives the policy rate of 48 central banks and the ECB, every day and every month, from as early as 1945, compiled by the Bank for International Settlements.
+Central banks are raising interest rates again. Of the 38 central banks in this dataset that are still reporting, 20 raised their rate over the year to their latest figure (mostly mid-December 2026) and 10 cut it. The US Federal Reserve, the European Central Bank and the Bank of England all moved back up in 2026 after cutting through 2024 and 2025, and Japan's rate reached 1.25%, its highest since 1995. This dataset gives the policy rate of 48 central banks and the ECB, every working day and every month, from as early as 1945, compiled by the Bank for International Settlements.
 
 ## What stands out
 
@@ -10,7 +10,7 @@ Central banks are raising interest rates again. Of the 38 central banks in this 
 ## Data
 
 - `data/monthly.csv`: BIS's monthly series, the rate at the end of each month, one row per country and month (about 25,000 rows).
-- `data/daily.csv`: the rate on every calendar day, one row per country and day (about 640,000 rows, 17 MB).
+- `data/daily.csv`: the rate on each working day (Monday to Friday), one row per country and day (about 640,000 rows, 17 MB).
 - `data/latest.csv`: for the 38 central banks still reporting, the latest rate, the rate a year earlier and the date of the last change.
 
 Rates are per cent a year. Where a central bank sets a range, as the Fed does, BIS gives the midpoint (4.125% for 4.00-4.25%). Each country's series starts when BIS's records do, from 1945 for several European countries, 1954 for the US and the 1990s for many emerging economies. The euro members' own rates end in 1998 (Greece 2000, Croatia 2022) and continue as the euro area's. What counts as "the policy rate" has changed over time in some countries; BIS's notes on each series are on the [BIS Data Portal](https://data.bis.org/topics/CBPOL).
